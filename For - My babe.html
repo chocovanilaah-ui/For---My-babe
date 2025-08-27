@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Untukmu</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f7f3ff, #fff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .envelope {
+      width: 300px;
+      height: 200px;
+      position: relative;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #7b5cff;
+      transform-origin: top;
+      transition: transform 1s;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .base {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 70%;
+      background: #9f8cff;
+      border-radius: 0 0 6px 6px;
+    }
+    .letter {
+      position: absolute;
+      top: 20%;
+      left: 10%;
+      width: 80%;
+      height: 70%;
+      background: white;
+      border-radius: 6px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow-y: auto;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: all 1s;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+    .open .letter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .typing span {
+      border-right: 2px solid black;
+      animation: blink 0.7s steps(1) infinite;
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="base"></div>
+    <div class="letter" id="letter"></div>
+  </div>
+
+  <script>
+    const text = `Sayang, aku mau ngomong jujur pelan-pelan ya…
+Aku sadar akhir-akhir ini kita sering berantem. Aku tahu kamu marah karena aku sering diem, dan aku juga kesel karena aku sering sakit hati sama perkataan kamu. Jadi seolah-olah kita muter terus di situ.
+
+Aku diem itu bukan karena aku nggak peduli sama kamu, bukan juga karena aku nggak sayang lagi. Aku diem karena aku bener-bener kesel sama kata-kata kamu yang menurut aku nyakitin. Kadang kalau kamu marah terus ngomong kasar, hatiku sakit banget, dan aku milih diem supaya nggak bales dengan kata-kata yang bikin makin parah. Tapi aku ngerti kalau diamku bikin kamu tambah kesel, bikin kamu mikir aku cuek, padahal bukan itu maksudku.
+
+Aku juga sadar, waktu aku bilang mau pisah, itu keluar karena aku lagi capek sama suasana marahan, bukan karena aku bener-bener pengen ninggalin kamu. Aku minta maaf kalau kata-kata itu bikin kamu tambah kepikiran. Yang aku pengen sebenernya cuma kita bisa tenang, nggak saling nyakitin.
+
+Aku sayang banget sama kamu, aku cinta kamu. Aku nggak mau kehilangan kamu. Makanya aku pengen kita sama-sama cari cara biar komunikasi kita lebih baik. Mungkin aku bisa belajar buat nggak langsung diem total, tapi coba ngomong pelan kalau aku sakit hati. Dan aku harap kamu juga bisa coba jaga kata-kata kalau lagi emosi, supaya aku nggak nutup diri.
+
+Aku percaya kita bisa jadi lebih baik, asal kita sama-sama mau. Aku nggak nyalahin kamu, aku juga nggak mau nyalahin diriku sendiri. Aku cuma pengen kita berdua ngerti kenapa kita begini, dan sama-sama cari jalan keluar. Karena pada akhirnya, aku tetap pilih kamu, aku tetap cinta kamu.`;
+
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    envelope.addEventListener("click", () => {
+      envelope.classList.toggle("open");
+      if (envelope.classList.contains("open")) {
+        typeWriter(text, letter);
+      } else {
+        letter.innerHTML = "";
+      }
+    });
+
+    function typeWriter(text, el, speed = 40) {
+      el.innerHTML = "";
+      let i = 0;
+      const cursor = document.createElement("span");
+      el.appendChild(cursor);
+
+      const interval = setInterval(() => {
+        cursor.before(text.charAt(i));
+        i++;
+        if (i >= text.length) {
+          clearInterval(interval);
+          cursor.remove();
+        }
+      }, speed);
+    }
+  </script>
+</body>
+</html>
